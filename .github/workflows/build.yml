@@ -11,20 +11,21 @@ jobs:
       - name: Generer les fichiers du mod
         run: |
           python "étape_1.py"
-          python "étape_2.py" || python "etape2_blocs.py"
+          python "étape_2.py"
           python "étape_3.py"
           python "étape_4.py"
           python "étape_5.py"
           python "étape6_texture.py"
           python "etape7_noclip_sommeil.py"
           python "etape8_reliques_lit.py"
+          python -c "s=open('settings.gradle').read().replace('https://minecraftforge','https://maven.minecraftforge'); open('settings.gradle','w').write(s)"
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.8'
+          gradle-version: '8.1.1'
       - run: gradle build
       - uses: actions/upload-artifact@v4
         with:
