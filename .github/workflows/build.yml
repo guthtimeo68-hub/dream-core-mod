@@ -19,6 +19,7 @@ jobs:
           python "etape7_noclip_sommeil.py"
           python "etape8_reliques_lit.py"
           python -c "s=open('settings.gradle').read().replace('https://minecraftforge','https://maven.minecraftforge'); open('settings.gradle','w').write(s)"
+          python -c "b=open('build.gradle').read().replace('dependencies {','repositories { mavenCentral() }\ndependencies {'); open('build.gradle','w').write(b)"
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
