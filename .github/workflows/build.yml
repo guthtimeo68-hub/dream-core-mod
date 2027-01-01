@@ -1,0 +1,32 @@
+name: Build Forge Mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generer les fichiers du mod
+        run: |
+          python "étape_1.py"
+          python "étape_2.py" || python "etape2_blocs.py"
+          python "étape_3.py"
+          python "étape_4.py"
+          python "étape_5.py"
+          python "étape6_texture.py"
+          python "etape7_noclip_sommeil.py"
+          python "etape8_reliques_lit.py"
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dreamcoremod-jar
+          path: build/libs/*.jar
