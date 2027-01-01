@@ -19,7 +19,7 @@ jobs:
           python "etape7_noclip_sommeil.py"
           python "etape8_reliques_lit.py"
           python -c "s=open('settings.gradle').read().replace('https://minecraftforge','https://maven.minecraftforge'); open('settings.gradle','w').write(s)"
-          python -c "b=open('build.gradle').read().replace('version = mod_version','repositories { mavenCentral(); maven { url = \"https://minecraft.net\" } }\nversion = mod_version'); open('build.gradle','w').write(b)"
+          python -c "u='https://libraries.'+'minecraft.net'; open('build.gradle','a').write('\nallprojects { repositories { mavenCentral(); maven { url = \"'+u+'\" } } }\n')"
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
